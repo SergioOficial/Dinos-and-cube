@@ -17,6 +17,7 @@ A first 3D block-world prototype with a cubic character, walking animation, jump
 - **Q:** quit
 - **Ctrl + S:** save world as `.world`
 - **Ctrl + O:** load a `.world` file
+- **Autosave:** every 5 minutes (`auto_save.world`)
 
 ### Windows download
 [**⬇ Download Dinos and Cubes for Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
@@ -36,11 +37,12 @@ Prototipo de un mundo 3D de bloques con personaje cúbico, animación al caminar
 - **Q:** salir
 - **Ctrl + S:** guardar mundo como `.world`
 - **Ctrl + O:** cargar un archivo `.world`
+- **Autoguardado:** cada 5 minutos (`auto_save.world`)
 
 ### Descarga para Windows
 [**⬇ Descargar Dinos and Cubes para Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
 
-Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`. Los mundos se guardan y cargan desde el menú de pausa o con Ctrl + S / Ctrl + O.
+Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`. Los mundos se guardan y cargan desde el menú de pausa o con Ctrl + S / Ctrl + O. El autoguardado se realiza cada 5 minutos.
 
 ## Ejecutar desde el código / Run from source
 Python 3.11:
