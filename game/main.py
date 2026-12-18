@@ -13,7 +13,7 @@ window.fps_counter.enabled = True
 
 # Icono del juego (también se empaqueta para Windows).
 _asset_root = getattr(sys, '_MEIPASS', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-_icon_path = os.path.join(_asset_root, 'assets', 'icon.png')
+_icon_path = os.path.join(_asset_root, 'assets', 'icon.ico')
 if os.path.exists(_icon_path):
     window.icon = _icon_path
 
