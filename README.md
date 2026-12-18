@@ -6,7 +6,7 @@
 
 <a name="english"></a>
 ## English
-A first 3D block-world prototype with a cubic character, simple walking animation, jumping, and a flat single-color world made of 14 chunks.
+A first 3D block-world prototype with a cubic character, walking animation, jumping, pause/settings menu, and `.world` save/load support.
 
 ### Controls
 - **WASD:** move
@@ -15,6 +15,8 @@ A first 3D block-world prototype with a cubic character, simple walking animatio
 - **F1:** switch language (English / Español)
 - **ESC:** unlock/lock mouse
 - **Q:** quit
+- **Ctrl + S:** save world as `.world`
+- **Ctrl + O:** load a `.world` file
 
 ### Windows download
 [**⬇ Download Dinos and Cubes for Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
@@ -23,7 +25,7 @@ Extract the ZIP and run `Dinos-and-Cubes.exe`.
 
 <a name="español"></a>
 ## Español
-Primer prototipo de un mundo 3D de bloques con un personaje cúbico, animación sencilla al caminar, salto y un mundo plano de un solo color formado por 14 chunks.
+Prototipo de un mundo 3D de bloques con personaje cúbico, animación al caminar, salto, menú de pausa/configuración y guardado/carga de mundos `.world`.
 
 ### Controles
 - **WASD:** moverse
@@ -32,11 +34,13 @@ Primer prototipo de un mundo 3D de bloques con un personaje cúbico, animación 
 - **F1:** cambiar idioma (Español / English)
 - **ESC:** liberar/bloquear el ratón
 - **Q:** salir
+- **Ctrl + S:** guardar mundo como `.world`
+- **Ctrl + O:** cargar un archivo `.world`
 
 ### Descarga para Windows
 [**⬇ Descargar Dinos and Cubes para Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
 
-Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`.
+Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`. Los mundos se guardan y cargan desde el menú de pausa o con Ctrl + S / Ctrl + O.
 
 ## Ejecutar desde el código / Run from source
 Python 3.11:
