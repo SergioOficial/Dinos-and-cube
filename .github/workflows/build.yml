@@ -20,7 +20,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Build Windows executable
-        run: pyinstaller --noconfirm --clean --windowed --collect-all ursina --collect-all panda3d --name Dinos-and-Cubes game/main.py
+        run: pyinstaller --noconfirm --clean --windowed --collect-all ursina --collect-all panda3d --icon assets/icon.ico --add-data "assets/icon.ico;assets" --name Dinos-and-Cubes game/main.py
       - name: Package EXE in ZIP
         shell: pwsh
         run: |
