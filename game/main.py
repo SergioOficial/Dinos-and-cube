@@ -81,6 +81,7 @@ for side in (-1,1):
 camera.parent = player
 camera.position = (0,4.2,-7.5)
 camera.rotation = (15,0,0)
+first_person = False
 camera.fov = 90
 mouse.locked = True
 speed = 6
@@ -222,11 +223,30 @@ def load_world_dialog():
     except Exception as exc:
         messagebox.showerror('No se pudo abrir el mundo', str(exc))
 
+def toggle_camera_view():
+    global first_person
+    first_person = not first_person
+    if first_person:
+        # Oculta el modelo para evitar que la cabeza tape la cámara en primera persona.
+        body.enabled = False
+        for limb in legs:
+            limb.enabled = False
+        camera.position = (0, 2.55, 0.12)
+        camera.rotation_x = 0
+    else:
+        body.enabled = True
+        for limb in legs:
+            limb.enabled = True
+        camera.position = (0, 4.2, -7.5)
+        camera.rotation_x = 15
+
 def input(key):
     global language
     if key == 'f1':
         language = 'en' if language == 'es' else 'es'
         refresh_language()
+    if key == 'v':
+        toggle_camera_view()
     if key == 'escape':
         if settings_panel.enabled or pause_panel.enabled:
             close_menus()
@@ -242,8 +262,8 @@ def input(key):
 
 language = 'es'
 translations = {
-    'es': {'controls':'WASD: mover | ESPACIO: saltar | Ratón: mirar | F1: idioma | ESC: liberar ratón', 'title':'DINOS Y CUBOS  •  ALFA', 'lang':'Idioma: Español'},
-    'en': {'controls':'WASD: move | SPACE: jump | Mouse: look | F1: language | ESC: unlock mouse', 'title':'DINOS AND CUBES  •  ALPHA', 'lang':'Language: English'}
+    'es': {'controls':'WASD: mover | ESPACIO: saltar | V: 1ª/3ª persona | Ratón: mirar | F1: idioma | ESC: pausa', 'title':'DINOS Y CUBOS  •  ALFA', 'lang':'Idioma: Español'},
+    'en': {'controls':'WASD: move | SPACE: jump | V: 1st/3rd person | Mouse: look | F1: language | ESC: pause', 'title':'DINOS AND CUBES  •  ALPHA', 'lang':'Language: English'}
 }
 controls_text = Text(parent=camera.ui, origin=(0,0), position=(0,-0.46), scale=0.72, background=True)
 title_text = Text(parent=camera.ui, position=(-0.86,0.46), scale=0.95)
