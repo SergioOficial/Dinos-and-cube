@@ -74,6 +74,11 @@ camera.rotation = (15,0,0)
 camera.fov = 90
 mouse.locked = True
 speed = 6
+walk_speed = 6.0
+sprint_speed = 9.0
+jump_power = 7.2
+mouse_sensitivity = 40.0
+invert_y = False
 vertical_velocity = 0
 grounded = True
 walk_clock = 0
@@ -91,7 +96,8 @@ def update():
     moving = move.length() > 0
     if moving:
         move = move.normalized()
-        player.position += move * speed * dt
+        current_speed = sprint_speed if (held_keys['shift'] or held_keys['left shift'] or held_keys['right shift']) else walk_speed
+        player.position += move * current_speed * dt
         walk_clock += dt * 9
         swing = math.sin(walk_clock) * 32
         arms[0].rotation_x, arms[1].rotation_x = swing, -swing
@@ -100,7 +106,7 @@ def update():
         for limb in arms + legs:
             limb.rotation_x = lerp(limb.rotation_x,0,min(1,dt*8))
     if held_keys['space'] and grounded:
-        vertical_velocity = 7.2
+        vertical_velocity = jump_power
         grounded = False
     vertical_velocity -= 18 * dt
     player.y += vertical_velocity * dt
@@ -108,8 +114,9 @@ def update():
         player.y, vertical_velocity, grounded = 1, 0, True
     player.x = clamp(player.x,0.7,CHUNK_COLS*CHUNK_SIZE-0.7)
     player.z = clamp(player.z,0.7,CHUNK_ROWS*CHUNK_SIZE-0.7)
-    player.rotation_y += mouse.velocity[0] * 40
-    camera.rotation_x = clamp(camera.rotation_x-mouse.velocity[1]*40,5,45)
+    player.rotation_y += mouse.velocity[0] * mouse_sensitivity
+    vertical_mouse = mouse.velocity[1] * mouse_sensitivity * (-1 if invert_y else 1)
+    camera.rotation_x = clamp(camera.rotation_x-vertical_mouse,5,45)
 
 def input(key):
     global language
@@ -117,7 +124,11 @@ def input(key):
         language = 'en' if language == 'es' else 'es'
         refresh_language()
     if key == 'escape':
-        mouse.locked = not mouse.locked
+        if settings_panel.enabled or pause_panel.enabled:
+            close_menus()
+        else:
+            open_pause()
+
     if key == 'q':
         application.quit()
 
@@ -133,5 +144,74 @@ def refresh_language():
     controls_text.text = translations[language]['controls']
     title_text.text = translations[language]['title']
     lang_text.text = translations[language]['lang']
+
 refresh_language()
+
+# Menú de pausa y configuración inspirado en Minecraft.
+pause_panel = Entity(parent=camera.ui, enabled=False)
+pause_bg = Entity(parent=pause_panel, model='quad', color=color.rgba(18,24,32,225), scale=(1.25,1.15), z=1)
+Text(parent=pause_panel, text='PAUSA' if language == 'es' else 'PAUSED', y=0.36, scale=2, origin=(0,0))
+Button(parent=pause_panel, text='Continuar / Resume', y=0.12, scale=(0.48,0.09), on_click=lambda: close_menus())
+Button(parent=pause_panel, text='Configuración / Settings', y=-0.02, scale=(0.48,0.09), on_click=lambda: show_settings())
+Button(parent=pause_panel, text='Salir / Quit', y=-0.16, scale=(0.48,0.09), on_click=application.quit)
+
+settings_panel = Entity(parent=camera.ui, enabled=False)
+Entity(parent=settings_panel, model='quad', color=color.rgba(18,24,32,238), scale=(1.55,1.42), z=1)
+settings_title = Text(parent=settings_panel, text='CONFIGURACIÓN' if language == 'es' else 'SETTINGS', y=0.57, scale=1.6, origin=(0,0))
+settings_labels = {}
+def add_setting_row(key, label, y, decrease, increase, value):
+    settings_labels[key] = Text(parent=settings_panel, text='', x=-0.55, y=y, scale=0.85)
+    Button(parent=settings_panel, text='-', x=0.28, y=y, scale=(0.09,0.065), on_click=decrease)
+    Button(parent=settings_panel, text='+', x=0.43, y=y, scale=(0.09,0.065), on_click=increase)
+
+def change_setting(name, amount):
+    global walk_speed, sprint_speed, jump_power, mouse_sensitivity
+    if name == 'walk': walk_speed = clamp(round(walk_speed+amount,1),2,12)
+    elif name == 'sprint': sprint_speed = clamp(round(sprint_speed+amount,1),walk_speed,18)
+    elif name == 'jump': jump_power = clamp(round(jump_power+amount,1),3,12)
+    elif name == 'mouse': mouse_sensitivity = clamp(round(mouse_sensitivity+amount,1),10,100)
+    elif name == 'fov': camera.fov = clamp(camera.fov+amount,60,120)
+    refresh_settings()
+
+def toggle_invert():
+    global invert_y
+    invert_y = not invert_y
+    refresh_settings()
+
+def refresh_settings():
+    settings_labels['walk'].text = f"{'Velocidad al caminar' if language=='es' else 'Walk speed'}: {walk_speed:.1f}"
+    settings_labels['sprint'].text = f"{'Velocidad al correr' if language=='es' else 'Sprint speed'}: {sprint_speed:.1f}"
+    settings_labels['jump'].text = f"{'Fuerza de salto' if language=='es' else 'Jump strength'}: {jump_power:.1f}"
+    settings_labels['mouse'].text = f"{'Sensibilidad del ratón' if language=='es' else 'Mouse sensitivity'}: {mouse_sensitivity:.1f}"
+    settings_labels['fov'].text = f"FOV: {camera.fov:.0f}"
+    invert_button.text = f"{'Invertir cámara Y' if language=='es' else 'Invert Y'}: {'ON' if invert_y else 'OFF'}"
+    sprint_hint.text = 'Mantén MAYÚS para correr' if language=='es' else 'Hold SHIFT to sprint'
+
+add_setting_row('walk','',0.37,lambda:change_setting('walk',-0.5),lambda:change_setting('walk',0.5),None)
+add_setting_row('sprint','',0.23,lambda:change_setting('sprint',-0.5),lambda:change_setting('sprint',0.5),None)
+add_setting_row('jump','',0.09,lambda:change_setting('jump',-0.5),lambda:change_setting('jump',0.5),None)
+add_setting_row('mouse','',-0.05,lambda:change_setting('mouse',-5),lambda:change_setting('mouse',5),None)
+add_setting_row('fov','',-0.19,lambda:change_setting('fov',-5),lambda:change_setting('fov',5),None)
+invert_button = Button(parent=settings_panel, text='Invertir cámara Y: OFF', y=-0.34, scale=(0.48,0.07), on_click=toggle_invert)
+sprint_hint = Text(parent=settings_panel, text='', y=-0.44, scale=0.65, origin=(0,0))
+Button(parent=settings_panel, text='Volver / Back', y=-0.57, scale=(0.35,0.07), on_click=open_pause)
+
+def open_pause():
+    pause_panel.enabled = True
+    settings_panel.enabled = False
+    mouse.locked = False
+    controls_text.enabled = False
+
+def show_settings():
+    pause_panel.enabled = False
+    settings_panel.enabled = True
+    refresh_settings()
+
+def close_menus():
+    pause_panel.enabled = False
+    settings_panel.enabled = False
+    controls_text.enabled = True
+    mouse.locked = True
+
+refresh_settings()
 app.run()
