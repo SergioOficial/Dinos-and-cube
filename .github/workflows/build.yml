@@ -1,0 +1,36 @@
+name: Build Dinos and Cubes Alpha for Windows
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build Windows executable
+        run: pyinstaller --noconfirm --clean --windowed --name Dinos-and-Cubes game/main.py
+      - name: Package EXE in ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package | Out-Null
+          Copy-Item -Recurse dist/Dinos-and-Cubes package/
+          Rename-Item package/Dinos-and-Cubes/Dinos-and-Cubes.exe Dinos-and-Cubes.exe
+          Set-Content package/LEEME.txt "Dinos and Cubes Alpha v0.1.0. Extract and run Dinos-and-Cubes.exe. Controls: WASD, Space, Mouse."
+          Compress-Archive -Path package/* -DestinationPath Dinos-and-Cubes-Windows-Alpha.zip -Force
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dinos-and-Cubes-Windows-Alpha
+          path: Dinos-and-Cubes-Windows-Alpha.zip
