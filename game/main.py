@@ -1,11 +1,21 @@
 from ursina import *
 import math
+import json
+import os
+import sys
+from tkinter import Tk, filedialog, messagebox
 
 VERSION = "0.1.0-alpha"
 app = Ursina(title=f"Dinos and Cubes - Alpha {VERSION}", borderless=False)
 window.color = color.rgb(135, 190, 235)
 window.exit_button.visible = False
 window.fps_counter.enabled = True
+
+# Icono del juego (también se empaqueta para Windows).
+_asset_root = getattr(sys, '_MEIPASS', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_icon_path = os.path.join(_asset_root, 'assets', 'icon.png')
+if os.path.exists(_icon_path):
+    window.icon = _icon_path
 
 # 14 chunks de 16 x 16 bloques: mundo plano de 7 x 2 chunks.
 CHUNK_SIZE = 16
@@ -118,6 +128,71 @@ def update():
     vertical_mouse = mouse.velocity[1] * mouse_sensitivity * (-1 if invert_y else 1)
     camera.rotation_x = clamp(camera.rotation_x-vertical_mouse,5,45)
 
+def save_world_dialog():
+    root = Tk()
+    root.withdraw()
+    root.attributes('-topmost', True)
+    path = filedialog.asksaveasfilename(
+        title='Guardar mundo',
+        defaultextension='.world',
+        filetypes=[('Dinos and Cubes World', '*.world'), ('Todos los archivos', '*.*')],
+        initialfile='Mi mundo.world')
+    root.destroy()
+    if not path:
+        return
+    data = {
+        'format': 'dinos-and-cubes-world',
+        'format_version': 1,
+        'game_version': VERSION,
+        'world': {'chunks_x': CHUNK_COLS, 'chunks_z': CHUNK_ROWS, 'chunk_size': CHUNK_SIZE,
+                  'surface_color': [105, 184, 92], 'side_color': [83, 151, 76]},
+        'player': {'position': [float(player.x), float(player.y), float(player.z)],
+                   'rotation_y': float(player.rotation_y)},
+        'settings': {'walk_speed': walk_speed, 'sprint_speed': sprint_speed,
+                     'jump_power': jump_power, 'mouse_sensitivity': mouse_sensitivity,
+                     'invert_y': invert_y, 'fov': float(camera.fov)}
+    }
+    try:
+        with open(path, 'w', encoding='utf-8') as file:
+            json.dump(data, file, ensure_ascii=False, indent=2)
+        messagebox.showinfo('Dinos and Cubes', '¡Mundo guardado correctamente!')
+    except Exception as exc:
+        messagebox.showerror('Error al guardar', str(exc))
+
+def load_world_dialog():
+    global walk_speed, sprint_speed, jump_power, mouse_sensitivity, invert_y
+    root = Tk()
+    root.withdraw()
+    root.attributes('-topmost', True)
+    path = filedialog.askopenfilename(
+        title='Abrir mundo',
+        filetypes=[('Dinos and Cubes World', '*.world'), ('Todos los archivos', '*.*')])
+    root.destroy()
+    if not path:
+        return
+    try:
+        with open(path, 'r', encoding='utf-8') as file:
+            data = json.load(file)
+        if data.get('format') != 'dinos-and-cubes-world' or data.get('format_version') != 1:
+            raise ValueError('El archivo no es un mundo compatible de Dinos and Cubes.')
+        position = data['player']['position']
+        if not isinstance(position, list) or len(position) != 3:
+            raise ValueError('La posición del jugador no es válida.')
+        player.position = tuple(float(v) for v in position)
+        player.rotation_y = float(data['player'].get('rotation_y', 0))
+        settings = data.get('settings', {})
+        walk_speed = clamp(float(settings.get('walk_speed', walk_speed)), 2, 12)
+        sprint_speed = clamp(float(settings.get('sprint_speed', sprint_speed)), walk_speed, 18)
+        jump_power = clamp(float(settings.get('jump_power', jump_power)), 3, 12)
+        mouse_sensitivity = clamp(float(settings.get('mouse_sensitivity', mouse_sensitivity)), 10, 100)
+        invert_y = bool(settings.get('invert_y', invert_y))
+        camera.fov = clamp(float(settings.get('fov', camera.fov)), 60, 120)
+        refresh_settings()
+        messagebox.showinfo('Dinos and Cubes', '¡Mundo cargado correctamente!')
+        close_menus()
+    except Exception as exc:
+        messagebox.showerror('No se pudo abrir el mundo', str(exc))
+
 def input(key):
     global language
     if key == 'f1':
@@ -131,6 +206,10 @@ def input(key):
 
     if key == 'q':
         application.quit()
+    if key == 'control+s':
+        save_world_dialog()
+    if key == 'control+o':
+        load_world_dialog()
 
 language = 'es'
 translations = {
@@ -154,6 +233,8 @@ Text(parent=pause_panel, text='PAUSA' if language == 'es' else 'PAUSED', y=0.36,
 Button(parent=pause_panel, text='Continuar / Resume', y=0.12, scale=(0.48,0.09), on_click=lambda: close_menus())
 Button(parent=pause_panel, text='Configuración / Settings', y=-0.02, scale=(0.48,0.09), on_click=lambda: show_settings())
 Button(parent=pause_panel, text='Salir / Quit', y=-0.16, scale=(0.48,0.09), on_click=application.quit)
+Button(parent=pause_panel, text='Guardar mundo (.world)', y=-0.30, scale=(0.48,0.09), on_click=save_world_dialog)
+Button(parent=pause_panel, text='Cargar mundo (.world)', y=-0.44, scale=(0.48,0.09), on_click=load_world_dialog)
 
 settings_panel = Entity(parent=camera.ui, enabled=False)
 Entity(parent=settings_panel, model='quad', color=color.rgba(18,24,32,238), scale=(1.55,1.42), z=1)
