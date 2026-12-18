@@ -20,14 +20,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Build Windows executable
-        run: pyinstaller --noconfirm --clean --windowed --collect-all ursina --collect-all panda3d --icon assets/icon.ico --add-data "assets/icon.ico;assets" --name Dinos-and-Cubes game/main.py
+        run: pyinstaller --noconfirm --clean --windowed --collect-data ursina --collect-submodules ursina --collect-binaries panda3d --collect-data panda3d --collect-submodules panda3d --exclude-module matplotlib --exclude-module scipy --exclude-module pandas --exclude-module IPython --exclude-module jupyter --exclude-module pytest --icon assets/icon.ico --add-data "assets/icon.ico;assets" --name Dinos-and-Cubes game/main.py
       - name: Package EXE in ZIP
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path package | Out-Null
           Copy-Item -Path dist/Dinos-and-Cubes/* -Destination package/ -Recurse
           Set-Content package/LEEME.txt "Dinos and Cubes Alpha v0.1.0. Run Dinos-and-Cubes.exe. Controls: WASD, Space, Mouse."
-          Compress-Archive -Path package/* -DestinationPath Dinos-and-Cubes-Windows-Alpha.zip -Force
+          python -c "import os,zipfile; root='package'; z=zipfile.ZipFile('Dinos-and-Cubes-Windows-Alpha.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9); [z.write(os.path.join(dp,f),os.path.relpath(os.path.join(dp,f),root)) for dp,_,fs in os.walk(root) for f in fs]; z.close()"
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
