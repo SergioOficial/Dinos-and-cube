@@ -49,4 +49,4 @@ pip install -r requirements.txt
 python game/main.py
 ```
 
-Icono del juego: [assets/icon.svg](assets/icon.svg).
+Icono del juego: imagen del juego en [assets/icon.ico](assets/icon.ico).
