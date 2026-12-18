@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -33,3 +33,13 @@ jobs:
         with:
           name: Dinos-and-Cubes-Windows-Alpha
           path: Dinos-and-Cubes-Windows-Alpha.zip
+
+      - name: Publish direct ZIP download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: alpha-v0.1.0
+          name: Dinos and Cubes Alpha v0.1.0
+          body: Windows build of Dinos and Cubes Alpha v0.1.0.
+          files: Dinos-and-Cubes-Windows-Alpha.zip
+          overwrite_files: true
+          make_latest: true
