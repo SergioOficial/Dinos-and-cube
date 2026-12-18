@@ -19,6 +19,15 @@ A first 3D block-world prototype with a cubic character, walking animation, jump
 - **Ctrl + O:** load a `.world` file
 - **Autosave:** every 5 minutes (`auto_save.world`)
 
+
+### Android download / Descarga para Android
+
+[**⬇ Download Dinos and Cubes for Android (.APK)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Android-Alpha.apk)
+
+Android edition with Minecraft-style on-screen joystick, swipe camera controls and a jump button. Android saves the world position automatically every 5 minutes and when the app is paused.
+
+Versión Android con joystick táctil estilo Minecraft, cámara deslizando el dedo y botón de salto. Guarda automáticamente la posición del mundo cada 5 minutos y al pausar la aplicación. Esta edición se compila por separado y no modifica la versión de Windows.
+
 ### Windows download
 [**⬇ Download Dinos and Cubes for Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
 
@@ -38,6 +47,15 @@ Prototipo de un mundo 3D de bloques con personaje cúbico, animación al caminar
 - **Ctrl + S:** guardar mundo como `.world`
 - **Ctrl + O:** cargar un archivo `.world`
 - **Autoguardado:** cada 5 minutos (`auto_save.world`)
+
+
+### Android download / Descarga para Android
+
+[**⬇ Download Dinos and Cubes for Android (.APK)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Android-Alpha.apk)
+
+Android edition with Minecraft-style on-screen joystick, swipe camera controls and a jump button. Android saves the world position automatically every 5 minutes and when the app is paused.
+
+Versión Android con joystick táctil estilo Minecraft, cámara deslizando el dedo y botón de salto. Guarda automáticamente la posición del mundo cada 5 minutos y al pausar la aplicación. Esta edición se compila por separado y no modifica la versión de Windows.
 
 ### Descarga para Windows
 [**⬇ Descargar Dinos and Cubes para Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)

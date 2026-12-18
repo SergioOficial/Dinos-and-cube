@@ -1,0 +1,42 @@
+name: Build Dinos and Cubes for Android
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+      - 'README.md'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build Android APK
+        run: gradle --no-daemon :app:assembleDebug
+        working-directory: android
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Dinos-and-Cubes-Android-Alpha.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dinos-and-Cubes-Android-Alpha
+          path: Dinos-and-Cubes-Android-Alpha.apk
+      - name: Publish Android APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: alpha-v0.1.0
+          name: Dinos and Cubes Alpha v0.1.0
+          body: Windows and Android Alpha builds.
+          files: Dinos-and-Cubes-Android-Alpha.apk
+          overwrite_files: true
+          make_latest: true
