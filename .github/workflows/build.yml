@@ -20,14 +20,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Build Windows executable
-        run: pyinstaller --noconfirm --clean --windowed --name Dinos-and-Cubes game/main.py
+        run: pyinstaller --noconfirm --clean --windowed --collect-all ursina --collect-all panda3d --name Dinos-and-Cubes game/main.py
       - name: Package EXE in ZIP
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path package | Out-Null
-          Copy-Item -Recurse dist/Dinos-and-Cubes package/
-          Rename-Item package/Dinos-and-Cubes/Dinos-and-Cubes.exe Dinos-and-Cubes.exe
-          Set-Content package/LEEME.txt "Dinos and Cubes Alpha v0.1.0. Extract and run Dinos-and-Cubes.exe. Controls: WASD, Space, Mouse."
+          Copy-Item -Path dist/Dinos-and-Cubes/* -Destination package/ -Recurse
+          Set-Content package/LEEME.txt "Dinos and Cubes Alpha v0.1.0. Run Dinos-and-Cubes.exe. Controls: WASD, Space, Mouse."
           Compress-Archive -Path package/* -DestinationPath Dinos-and-Cubes-Windows-Alpha.zip -Force
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
