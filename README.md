@@ -17,7 +17,9 @@ A first 3D block-world prototype with a cubic character, simple walking animatio
 - **Q:** quit
 
 ### Windows download
-Open **Actions**, select the latest successful Windows build, and download `Dinos-and-Cubes-Windows-Alpha`. Extract the ZIP and run `Dinos-and-Cubes.exe`.
+[**⬇ Download Dinos and Cubes for Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
+
+Extract the ZIP and run `Dinos-and-Cubes.exe`.
 
 <a name="español"></a>
 ## Español
@@ -32,7 +34,9 @@ Primer prototipo de un mundo 3D de bloques con un personaje cúbico, animación 
 - **Q:** salir
 
 ### Descarga para Windows
-Abre **Actions**, selecciona la última compilación correcta de Windows y descarga `Dinos-and-Cubes-Windows-Alpha`. Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`.
+[**⬇ Descargar Dinos and Cubes para Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
+
+Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`.
 
 ## Ejecutar desde el código / Run from source
 Python 3.11:
