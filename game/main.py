@@ -92,10 +92,16 @@ invert_y = False
 vertical_velocity = 0
 grounded = True
 walk_clock = 0
+AUTOSAVE_INTERVAL = 300  # 5 minutos
+_autosave_elapsed = 0
 
 def update():
-    global vertical_velocity, grounded, walk_clock
+    global vertical_velocity, grounded, walk_clock, _autosave_elapsed
     dt = time.dt
+    _autosave_elapsed += dt
+    if _autosave_elapsed >= AUTOSAVE_INTERVAL:
+        _autosave_elapsed = 0
+        save_auto_world()
     forward = Vec3(player.forward.x,0,player.forward.z).normalized()
     right = Vec3(player.right.x,0,player.right.z).normalized()
     move = Vec3(0,0,0)
@@ -128,6 +134,40 @@ def update():
     vertical_mouse = mouse.velocity[1] * mouse_sensitivity * (-1 if invert_y else 1)
     camera.rotation_x = clamp(camera.rotation_x-vertical_mouse,5,45)
 
+def get_world_data():
+    return {
+        'format': 'dinos-and-cubes-world',
+        'format_version': 1,
+        'game_version': VERSION,
+        'world': {'chunks_x': CHUNK_COLS, 'chunks_z': CHUNK_ROWS, 'chunk_size': CHUNK_SIZE,
+                  'surface_color': [105, 184, 92], 'side_color': [83, 151, 76]},
+        'player': {'position': [float(player.x), float(player.y), float(player.z)],
+                   'rotation_y': float(player.rotation_y)},
+        'settings': {'walk_speed': walk_speed, 'sprint_speed': sprint_speed,
+                     'jump_power': jump_power, 'mouse_sensitivity': mouse_sensitivity,
+                     'invert_y': invert_y, 'fov': float(camera.fov)}
+    }
+
+def get_autosave_path():
+    if os.name == 'nt':
+        base = os.environ.get('APPDATA', os.path.expanduser('~'))
+    else:
+        base = os.environ.get('XDG_DATA_HOME', os.path.join(os.path.expanduser('~'), '.local', 'share'))
+    folder = os.path.join(base, 'DinosAndCubes')
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, 'auto_save.world')
+
+def save_auto_world():
+    try:
+        path = get_autosave_path()
+        temporary_path = path + '.tmp'
+        with open(temporary_path, 'w', encoding='utf-8') as file:
+            json.dump(get_world_data(), file, ensure_ascii=False, indent=2)
+        os.replace(temporary_path, path)
+        print(f'[Dinos and Cubes] Autoguardado: {path}')
+    except Exception as exc:
+        print(f'[Dinos and Cubes] Error de autoguardado: {exc}')
+
 def save_world_dialog():
     root = Tk()
     root.withdraw()
@@ -140,18 +180,7 @@ def save_world_dialog():
     root.destroy()
     if not path:
         return
-    data = {
-        'format': 'dinos-and-cubes-world',
-        'format_version': 1,
-        'game_version': VERSION,
-        'world': {'chunks_x': CHUNK_COLS, 'chunks_z': CHUNK_ROWS, 'chunk_size': CHUNK_SIZE,
-                  'surface_color': [105, 184, 92], 'side_color': [83, 151, 76]},
-        'player': {'position': [float(player.x), float(player.y), float(player.z)],
-                   'rotation_y': float(player.rotation_y)},
-        'settings': {'walk_speed': walk_speed, 'sprint_speed': sprint_speed,
-                     'jump_power': jump_power, 'mouse_sensitivity': mouse_sensitivity,
-                     'invert_y': invert_y, 'fov': float(camera.fov)}
-    }
+    data = get_world_data()
     try:
         with open(path, 'w', encoding='utf-8') as file:
             json.dump(data, file, ensure_ascii=False, indent=2)
