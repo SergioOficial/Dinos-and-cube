@@ -112,13 +112,26 @@ def update():
     camera.rotation_x = clamp(camera.rotation_x-mouse.velocity[1]*40,5,45)
 
 def input(key):
+    global language
+    if key == 'f1':
+        language = 'en' if language == 'es' else 'es'
+        refresh_language()
     if key == 'escape':
         mouse.locked = not mouse.locked
     if key == 'q':
         application.quit()
 
-Text('WASD: mover  |  ESPACIO: saltar  |  Ratón: mirar  |  ESC: liberar ratón',
-     parent=camera.ui, origin=(0,0), position=(0,-0.46), scale=0.85, background=True)
-Text(f'DINOS AND CUBES  •  ALPHA {VERSION}',
-     parent=camera.ui, position=(-0.86,0.46), scale=1.1)
+language = 'es'
+translations = {
+    'es': {'controls':'WASD: mover | ESPACIO: saltar | Ratón: mirar | F1: idioma | ESC: liberar ratón', 'title':'DINOS Y CUBOS  •  ALFA', 'lang':'Idioma: Español'},
+    'en': {'controls':'WASD: move | SPACE: jump | Mouse: look | F1: language | ESC: unlock mouse', 'title':'DINOS AND CUBES  •  ALPHA', 'lang':'Language: English'}
+}
+controls_text = Text(parent=camera.ui, origin=(0,0), position=(0,-0.46), scale=0.72, background=True)
+title_text = Text(parent=camera.ui, position=(-0.86,0.46), scale=0.95)
+lang_text = Text(parent=camera.ui, position=(0.55,0.46), scale=0.75)
+def refresh_language():
+    controls_text.text = translations[language]['controls']
+    title_text.text = translations[language]['title']
+    lang_text.text = translations[language]['lang']
+refresh_language()
 app.run()
