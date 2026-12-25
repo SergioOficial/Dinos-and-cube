@@ -324,7 +324,7 @@ add_setting_row('mouse','',-0.05,lambda:change_setting('mouse',-5),lambda:change
 add_setting_row('fov','',-0.19,lambda:change_setting('fov',-5),lambda:change_setting('fov',5),None)
 invert_button = Button(parent=settings_panel, text='Invertir cámara Y: OFF', y=-0.34, scale=(0.48,0.07), on_click=toggle_invert)
 sprint_hint = Text(parent=settings_panel, text='', y=-0.44, scale=0.65, origin=(0,0))
-Button(parent=settings_panel, text='Volver / Back', y=-0.57, scale=(0.35,0.07), on_click=open_pause)
+Button(parent=settings_panel, text='Volver / Back', y=-0.57, scale=(0.35,0.07), on_click=lambda: open_pause())
 
 def open_pause():
     pause_panel.enabled = True
