@@ -29,7 +29,7 @@ Android edition with Minecraft-style on-screen joystick, swipe camera controls a
 Versión Android con joystick táctil estilo Minecraft, cámara deslizando el dedo y botón de salto. Guarda automáticamente la posición del mundo cada 5 minutos y al pausar la aplicación. Esta edición se compila por separado y no modifica la versión de Windows.
 
 ### Windows download
-[**⬇ Download Dinos and Cubes for Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
+[**⬇ Download Dinos and Cubes for Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/download/alpha-v0.1.0/Dinos-and-Cubes-Windows-Alpha.zip)
 
 Extract the ZIP and run `Dinos-and-Cubes.exe`.
 
@@ -58,7 +58,7 @@ Android edition with Minecraft-style on-screen joystick, swipe camera controls a
 Versión Android con joystick táctil estilo Minecraft, cámara deslizando el dedo y botón de salto. Guarda automáticamente la posición del mundo cada 5 minutos y al pausar la aplicación. Esta edición se compila por separado y no modifica la versión de Windows.
 
 ### Descarga para Windows
-[**⬇ Descargar Dinos and Cubes para Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/latest/download/Dinos-and-Cubes-Windows-Alpha.zip)
+[**⬇ Descargar Dinos and Cubes para Windows (.ZIP)**](https://github.com/SergioOficial/Dinos-and-cube/releases/download/alpha-v0.1.0/Dinos-and-Cubes-Windows-Alpha.zip)
 
 Descomprime el ZIP y ejecuta `Dinos-and-Cubes.exe`. Los mundos se guardan y cargan desde el menú de pausa o con Ctrl + S / Ctrl + O. El autoguardado se realiza cada 5 minutos.
 
